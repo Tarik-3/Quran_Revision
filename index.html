@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>مراجعة القرآن الكريم - Quran Revision</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Setup Screen -->
+        <div id="setupScreen" class="screen active">
+            <div class="header">
+                <h1 class="app-title">مراجعة القرآن الكريم</h1>
+                <p class="app-subtitle">Quran Revision Helper</p>
+                <div class="header-actions">
+                    <button id="languageToggleBtn" class="btn-text">🌐 EN</button>
+                    <button id="historyNavBtn" class="btn-text">📜 History</button>
+                    <button id="reviewNavBtn" class="btn-text">❌ Mistakes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">اختر نطاق المراجعة</h2>
+
+                <div class="range-group">
+                    <h3>الرواية / Style</h3>
+                    <div class="input-group">
+                        <select id="editionSelect" class="select-input">
+                            <option value="tajweed">Hafs (Tajweed Colors) / حفص (ملون)</option>
+                            <option value="warsh">Warsh (Plain) / ورش (عادي)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="range-selector">
+                    <div class="range-group">
+                        <h3>من / From</h3>
+                        <div class="input-group">
+                            <label>السورة / Surah</label>
+                            <select id="fromSurah" class="select-input">
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>الآية / Verse</label>
+                            <select id="fromVerse" class="select-input">
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="range-divider">:</div>
+
+                    <div class="range-group">
+                        <h3>إلى / To</h3>
+                        <div class="input-group">
+                            <label>السورة / Surah</label>
+                            <select id="toSurah" class="select-input">
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>الآية / Verse</label>
+                            <select id="toVerse" class="select-input">
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="startBtn" class="btn btn-primary">
+                    <span>ابدأ المراجعة</span>
+                    <span>Start Revision</span>
+                </button>
+            </div>
+
+            <div class="stats-preview">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalVerses">0</div>
+                    <div class="stat-label">Total Verses</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revision Screen -->
+        <div id="revisionScreen" class="screen">
+            <div class="header-minimal">
+                <button id="homeBtn" class="btn-icon" title="Home / الرئيسية" onclick="goBack()">
+                    <i class="fas fa-home">🏠</i>
+                </button>
+                <div id="surahNameHeader" class="surah-header">
+                    <span class="surah-name-header">...</span>
+                </div>
+            </div>
+
+            <button id="scrollTopBtn" class="btn-scroll-top" title="Scroll to Top / اذهب للأعلى">
+                ⬆️
+            </button>
+            <button id="randomBtn" class="btn-floating" title="New Random Verse / آية عشوائية جديدة">
+                <i class="fas fa-random">🎲</i>
+            </button>
+            <div class="quran-page">
+                <div class="bismillah" id="bismillah">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </div>
+
+                <div class="verses-container" id="versesContainer">
+                    <!-- Verses will be dynamically added here -->
+                </div>
+
+                <!-- Evaluation Controls (Hidden initially) -->
+                <div id="evaluationControls" class="evaluation-controls hidden">
+                    <button id="evalCorrectBtn" class="btn-eval btn-correct">
+                        <i class="fas fa-check"></i> Known (عرفتها)
+                    </button>
+                    <button id="evalWrongBtn" class="btn-eval btn-wrong">
+                        <i class="fas fa-times"></i> Forgot (نسيتها)
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-footer">
+                <div class="stat-item">
+                    <div class="stat-value" id="revealedCount">0</div>
+                    <div class="stat-label">Revealed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalVerseCount">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion Screen -->
+        <div id="completionScreen" class="screen">
+            <div class="completion-content">
+                <div class="completion-icon">🎉</div>
+                <h1 class="completion-title">ما شاء الله!</h1>
+                <p class="completion-message">You've completed your revision session!</p>
+
+                <div class="completion-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="finalMemorized">0</div>
+                        <div class="stat-label">Verses Memorized</div>
+                    </div>
+                </div>
+
+                <button id="restartBtn" class="btn btn-primary">
+                    <span>مراجعة جديدة</span>
+                    <span>New Session</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- History Screen -->
+        <div id="historyScreen" class="screen">
+            <div class="header-minimal">
+                <button class="btn-icon back-to-setup" title="Back">
+                    <i class="fas fa-arrow-left">⬅️</i>
+                </button>
+                <h2>History / السجل</h2>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items populated by JS -->
+                <div class="empty-state">No history yet</div>
+            </div>
+        </div>
+
+        <!-- Review / Mistakes Screen -->
+        <div id="mistakesScreen" class="screen">
+            <div class="header-minimal">
+                <button class="btn-icon back-to-setup" title="Back">
+                    <i class="fas fa-arrow-left">⬅️</i>
+                </button>
+                <h2>Mistakes / الأخطاء</h2>
+            </div>
+
+            <div class="mistakes-actions">
+                <button id="startReviewBtn" class="btn btn-primary">
+                    <span>مراجعة الأخطاء</span>
+                    <span>Review Mistakes</span>
+                </button>
+            </div>
+
+            <div class="mistakes-list" id="mistakesList">
+                <!-- Mistake items populated by JS -->
+                <div class="empty-state">No mistakes recorded</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="confirm-modal">
+        <div class="confirm-backdrop"></div>
+        <div class="confirm-dialog">
+            <div class="confirm-title">Confirm</div>
+            <div class="confirm-message" id="confirmMessage">Return to Home?</div>
+            <div class="confirm-actions">
+                <button id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+                <button id="confirmOkBtn" class="btn btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quran-data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

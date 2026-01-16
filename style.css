@@ -1,0 +1,834 @@
+:root {
+    --page-bg: #fffbf2;
+    /* Creamy paper background */
+    --primary: #4a5d23;
+    /* Dark Olive Green */
+    --accent: #c5a059;
+    /* Gold/Bronze */
+    --text-primary: #000000;
+    --text-secondary: #5d5d5d;
+    --border: #e0d8c0;
+    --verse-hidden-bg: #dcedc8;
+    /* Sage green for hidden verses */
+    --verse-hidden-border: #aed581;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: #f0f0f0;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Background Texture for the whole app context */
+body::before {
+    content: none;
+}
+
+.app-container {
+    max-width: 800px;
+    /* Slightly wider for book feel */
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.header-minimal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Back button styled minimally */
+#backBtn {
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    background: none;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#backBtn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Surah Header - Ornamental Style */
+.surah-header {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    padding: 15px 0;
+    background-image:
+        linear-gradient(to right, transparent, var(--accent) 15%, transparent 30%),
+        linear-gradient(to left, transparent, var(--accent) 15%, transparent 30%);
+    background-position: bottom, top;
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+}
+
+/* Decorative frame roughly mimicking the image */
+.surah-header::before,
+.surah-header::after {
+    content: "۞";
+    /* Islamic star char */
+    font-size: 1.5rem;
+    color: var(--accent);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.surah-header::before {
+    left: 20px;
+}
+
+.surah-header::after {
+    right: 20px;
+}
+
+.surah-name-header {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: #fff;
+    border: 2px solid var(--accent);
+    border-radius: 50px;
+    /* rounded pill shape */
+    padding: 5px 40px;
+    display: inline-block;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* The "Book Page" container */
+.quran-page {
+    background: var(--page-bg);
+    border: 10px solid #fff;
+    /* White inner border */
+    outline: 1px solid #d4c5a9;
+    /* Outer border line */
+    border-radius: 5px;
+    padding: 40px;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06),
+        inset 0 0 60px rgba(0, 0, 0, 0.02);
+    /* Slight inner shadow for depth */
+    min-height: 70vh;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Bismillah */
+.bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--text-primary);
+    margin: 0 auto 40px auto;
+    position: relative;
+    width: fit-content;
+}
+
+/* Verses Container */
+.verses-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Spacing between verse lines */
+}
+
+/* Verse Item - The row itself */
+.verse-item {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    line-height: 2.5;
+    text-align: center;
+    /* Centered like the lines in the image */
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    width: 100%;
+}
+
+/* Hidden State - The Sage Green Bar */
+.verse-item.hidden {
+    cursor: pointer;
+    background-color: var(--verse-hidden-bg);
+    border: 1px solid var(--verse-hidden-border);
+    min-height: 60px;
+    /* Specific height for the bar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verse-item.hidden:hover {
+    filter: brightness(0.95);
+}
+
+/* Verse Content Container */
+.verse-text-content {
+    display: inline-block;
+}
+
+/* Verse Number Medallion */
+.verse-number-badge,
+.verse-number-end {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='45' stroke='%23c5a059' stroke-width='3' fill='none' /%3E%3Cpath d='M50 5 L50 95 M5 50 L95 50' stroke='%23c5a059' stroke-width='1' /%3E%3C/svg%3E");
+    background-size: cover;
+    background-color: transparent !important;
+    /* Override gradient */
+    color: #444;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 50%;
+    margin: 0 10px;
+    vertical-align: middle;
+}
+
+/* Placeholder specific styles inside hidden div */
+.verse-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Number spread out */
+    color: var(--primary);
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Setup Screen Styles Restored/Adapted */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.app-title {
+    color: var(--primary);
+    font-size: 3rem;
+    text-align: center;
+    font-family: 'Amiri', serif;
+    margin-bottom: 2rem;
+}
+
+/* Input Fields */
+.select-input,
+.number-input {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.select-input:focus,
+.number-input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.select-input option {
+    background: #fff;
+    color: #333;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #3a4a1c;
+    /* darker olive */
+}
+
+/* Text Colors */
+.section-title {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-family: 'Amiri', serif;
+}
+
+.input-group label {
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Animation for reveal */
+.verse-item.revealed {
+    animation: simpleFadeIn 0.8s ease;
+    background: transparent;
+    border: none;
+}
+
+@keyframes simpleFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Stats Footer */
+.stats-footer {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .quran-page {
+        padding: 20px;
+    }
+
+    .bismillah {
+        font-size: 1.8rem;
+    }
+
+    .verse-item {
+        font-size: 1.4rem;
+    }
+}
+
+/* Touch feedback */
+@media (hover: none) {
+    .btn:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Floating Action Button */
+.btn-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent);
+    /* Gold/Bronze */
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-floating:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-floating:active {
+    transform: scale(0.95);
+}
+
+/* Scroll to Top Button */
+.btn-scroll-top {
+    position: fixed;
+    bottom: 190px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-scroll-top:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-scroll-top:active {
+    transform: scale(0.95);
+}
+
+/* Home button with floating buttons */
+#revisionScreen #homeBtn {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    font-size: 2rem;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+
+#revisionScreen #homeBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+#revisionScreen #homeBtn:active {
+    transform: scale(0.95);
+}
+
+/* Ensure it doesn't overlap on small mobile screens */
+@media (max-width: 600px) {
+    .btn-floating,
+    .btn-scroll-top,
+    #revisionScreen #homeBtn {
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .btn-floating {
+        bottom: 20px;
+    }
+    
+    .btn-scroll-top {
+        bottom: 90px;
+    }
+    
+    #revisionScreen #homeBtn {
+        bottom: 90px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Tajweed Colors */
+tajweed.ham_wasl,
+tajweed.laam_shamsiyah,
+tajweed.silent {
+    color: #aaaaaa;
+    /* Grey for silent/unpronounced */
+}
+
+tajweed.madda_normal,
+tajweed.madda_permissible,
+tajweed.madda_necessary,
+tajweed.madda_obligatory {
+    color: #ff0000;
+    /* Red for elongation (Madd) */
+}
+
+tajweed.ghunnah,
+tajweed.idgham_ghunnah {
+    color: #1a9e1a;
+    /* Green for nasalization (Ghunna) */
+}
+
+tajweed.qaloqalah {
+    color: #0091ea;
+    /* Blue for echoing sound (Qalqalah) */
+}
+
+tajweed.ikhfa {
+    color: #9c27b0;
+    /* Purple/Dark Red for hiding (Ikhfa) */
+}
+
+tajweed.iqlab {
+    color: #ff5722;
+    /* Orange for conversion (Iqlab) */
+}
+
+tajweed.idgham_wo_ghunnah {
+    color: #757575;
+    /* Dark Grey */
+}
+
+/* Ensure header is clickable */
+.header-minimal {
+    z-index: 100;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-setup {
+    position: absolute;
+    left: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: transform 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.2);
+}
+
+.header-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.btn-text {
+    background: var(--primary);
+    border: 2px solid var(--accent);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-text:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* Evaluation Controls */
+.evaluation-controls {
+    display: none;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Verse-specific evaluation buttons */
+.verse-eval-buttons {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.btn-eval {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s;
+}
+
+.btn-eval:active {
+    transform: scale(0.95);
+}
+
+.btn-correct {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-wrong {
+    background: #f44336;
+    color: white;
+}
+
+/* History & Mistakes Lists */
+.history-list,
+.mistakes-list {
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.history-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.history-metric {
+    flex: 1;
+    min-width: 120px;
+}
+
+.history-metric-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.2rem;
+}
+
+.history-metric-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.history-chart {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.history-chart-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.history-chart-bar {
+    display: flex;
+    height: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f1f1;
+    margin-bottom: 0.5rem;
+}
+
+.history-chart-known {
+    background: var(--primary);
+}
+
+.history-chart-forgot {
+    background: #f44336;
+}
+
+.history-chart-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.legend-known {
+    color: var(--primary);
+}
+
+.legend-forgot {
+    color: #f44336;
+}
+
+/* Confirm Modal */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.confirm-modal.visible {
+    display: flex;
+}
+
+.confirm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(2px);
+}
+
+.confirm-dialog {
+    position: relative;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 320px;
+    width: 90%;
+    z-index: 1;
+}
+
+.confirm-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.confirm-message {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.btn.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+    border: none;
+}
+
+.btn.btn-secondary:hover {
+    background: #d5d5d5;
+}
+
+.history-item,
+.mistake-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-date {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.history-score {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.history-range-en {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.history-stats-line {
+    font-size: 0.9rem;
+    color: #444;
+    margin-top: 0.2rem;
+}
+
+.mistake-details {
+    text-align: right;
+}
+
+.mistake-count {
+    background: #ffebee;
+    color: #c62828;
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
