@@ -39,6 +39,7 @@ const confirmModal = document.getElementById('confirmModal');
 const confirmMessage = document.getElementById('confirmMessage');
 const confirmOkBtn = document.getElementById('confirmOkBtn');
 const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+const darkModeToggleBtn = document.getElementById('darkModeToggleBtn');
 
 // New Screens & Nav
 const historyScreen = document.getElementById('historyScreen');
@@ -140,7 +141,19 @@ function toggleLanguage() {
     localStorage.setItem('appLanguage', state.language);
     applyLanguage(state.language);
 }
+// Toggle between light and dark mode
+function toggleDarkMode() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateDarkModeIcon();
+}
 
+function updateDarkModeIcon() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    darkModeToggleBtn.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+}
 function applyLanguage(lang) {
     const t = translations[lang];
     const htmlElement = document.documentElement;
@@ -278,7 +291,10 @@ function init() {
     attachEventListeners();
     updateTotalVerses();
 
-    // Apply saved language
+    // Apply saved language and theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateDarkModeIcon();
     applyLanguage(state.language);
 }
 
@@ -326,6 +342,7 @@ function attachEventListeners() {
     if (restartBtn) restartBtn.addEventListener('click', restart);
 
     languageToggleBtn.addEventListener('click', toggleLanguage);
+    darkModeToggleBtn.addEventListener('click', toggleDarkMode);
 }
 
 // Populate verse dropdown based on selected Surah

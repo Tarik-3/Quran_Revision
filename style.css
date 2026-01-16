@@ -12,6 +12,22 @@
     /* Sage green for hidden verses */
     --verse-hidden-border: #aed581;
     --shadow: rgba(0, 0, 0, 0.1);
+    --card-bg: #ffffff;
+    --app-bg: #f0f0f0;
+}
+
+[data-theme="dark"] {
+    --page-bg: #1a1a1a;
+    --primary: #9acd32;
+    --accent: #d4a574;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --border: #3a3a3a;
+    --verse-hidden-bg: #2d4a2d;
+    --verse-hidden-border: #4a7c4a;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --card-bg: #242424;
+    --app-bg: #121212;
 }
 
 * {
@@ -22,9 +38,10 @@
 
 body {
     font-family: 'Tajawal', sans-serif;
-    background: #f0f0f0;
+    background: var(--app-bg);
     color: var(--text-primary);
     min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
 }
 
 /* Background Texture for the whole app context */
@@ -132,7 +149,7 @@ body::before {
     font-size: 2.2rem;
     font-weight: 700;
     color: var(--text-primary);
-    background: #fff;
+    background: var(--card-bg);
     border: 2px solid var(--accent);
     border-radius: 50px;
     /* rounded pill shape */
@@ -250,10 +267,10 @@ body::before {
 
 /* Setup Screen Styles Restored/Adapted */
 .card {
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 12px;
     padding: 30px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
@@ -283,8 +300,8 @@ body::before {
 }
 
 .select-input option {
-    background: #fff;
-    color: #333;
+    background: var(--card-bg);
+    color: var(--text-primary);
 }
 
 /* Buttons */
@@ -491,11 +508,11 @@ body::before {
     }
     
     .btn-scroll-top {
-        bottom: 90px;
+        bottom: 80px;
     }
     
     #revisionScreen #homeBtn {
-        bottom: 90px;
+        bottom: 140px;
         font-size: 1.5rem;
     }
 }
@@ -749,7 +766,7 @@ tajweed.idgham_wo_ghunnah {
 
 .confirm-dialog {
     position: relative;
-    background: #fff;
+    background: var(--card-bg);
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -789,11 +806,11 @@ tajweed.idgham_wo_ghunnah {
 
 .history-item,
 .mistake-item {
-    background: white;
+    background: var(--card-bg);
     padding: 1rem;
     border-radius: 12px;
     margin-bottom: 1rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 5px var(--shadow);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -801,22 +818,22 @@ tajweed.idgham_wo_ghunnah {
 
 .history-date {
     font-size: 0.8rem;
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .history-score {
     font-weight: bold;
-    color: var(--primary-color);
+    color: var(--primary);
 }
 
 .history-range-en {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--text-secondary);
 }
 
 .history-stats-line {
     font-size: 0.9rem;
-    color: #444;
+    color: var(--text-primary);
     margin-top: 0.2rem;
 }
 
@@ -825,7 +842,7 @@ tajweed.idgham_wo_ghunnah {
 }
 
 .mistake-count {
-    background: #ffebee;
+    background: var(--verse-hidden-bg);
     color: #c62828;
     padding: 0.2rem 0.5rem;
     border-radius: 8px;
